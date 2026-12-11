@@ -12,3 +12,5 @@
 - Lệch gì: agent ghi lại toàn bộ `MyBookings.jsx` và `styles.css` với xuống dòng **CRLF**, nên `git diff` hiện cả 235 dòng bị thay – commit "riêng một việc" sẽ không đọc/kiểm được, trái với quy tắc "mỗi việc phải kiểm và commit riêng được". Ngoài ra agent chưa kiểm "hủy khi đang lọc" thật (chỉ mở hộp xác nhận) và tự thêm `trim()` – điều handoff không chốt.
 - Phát hiện bằng cách nào: `git diff` trước khi commit thấy cả file bị đổi; `file src/MyBookings.jsx` báo "with CRLF line terminators".
 - Đã xử lý và kiểm lại ra sao: đổi lại về LF → diff còn 21 + 4 dòng đúng thay đổi thật; tự hủy "Demo cho khách" khi đang lọc `demo` và xem `show:bookings` (id 2 có `cancelled_at`). Giữ `trim()` (hợp lý, không trái điều đã chốt) và ghi nó vào mục "Đã làm" của handoff để hội thoại sau biết.
+
+> Ghi chú: các lời giao ở trên chép nguyên văn nên còn đường dẫn `TenLop_AIDD_Session05_...`; khi nộp, thư mục được đổi tên thành `CNTT1_AIDD_Session05_Ex10`.
