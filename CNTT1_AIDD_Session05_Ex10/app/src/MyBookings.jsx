@@ -22,6 +22,7 @@ export default function MyBookings({onBookRoom}) {
   const [editStartTime, setEditStartTime] = useState('');
   const [editEndTime, setEditEndTime] = useState('');
   const [editError, setEditError] = useState('');
+  const [searchText, setSearchText] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -117,9 +118,25 @@ export default function MyBookings({onBookRoom}) {
     return <p className="status-text">Đang tải lịch đặt phòng...</p>;
   }
 
+  const normalize = (text) => text.normalize('NFC').toLowerCase();
+  const keyword = normalize(searchText.trim());
+  const visibleBookings = keyword
+    ? bookings.filter((item) => normalize(item.title || '').includes(keyword))
+    : bookings;
+
   return (
     <section className="my-bookings">
       {error && <p className="error-text">{error}</p>}
+      {bookings.length > 0 && (
+        <input
+          type="search"
+          className="booking-search"
+          placeholder="Tìm lịch theo nội dung"
+          aria-label="Tìm lịch theo nội dung"
+          value={searchText}
+          onChange={(event) => setSearchText(event.target.value)}
+        />
+      )}
       {bookings.length === 0 ? (
         <div className="empty-state">
           <p>Bạn chưa có lịch đặt phòng nào.</p>
@@ -127,9 +144,11 @@ export default function MyBookings({onBookRoom}) {
             Đặt phòng
           </button>
         </div>
+      ) : visibleBookings.length === 0 ? (
+        <p className="status-text">Không tìm thấy lịch phù hợp</p>
       ) : (
         <div className="booking-list">
-          {bookings.map((booking) => {
+          {visibleBookings.map((booking) => {
             const isEditing = editingId === booking.id;
             const isConfirming = confirmingId === booking.id;
 

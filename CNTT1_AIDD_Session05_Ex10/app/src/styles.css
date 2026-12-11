@@ -260,3 +260,7 @@ select {
 .room-book-btn {
   width: 100%;
 }
+
+.booking-search {
+  margin: 0 0 14px;
+}

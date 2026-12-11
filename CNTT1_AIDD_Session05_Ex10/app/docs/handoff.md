@@ -11,7 +11,7 @@ Làm lại ba việc Nam bỏ dở trên `starter-booking-app`, mỗi việc ki�
 
 | Việc | Trạng thái |
 |---|---|
-| A. Tìm lịch ở "Lịch của tôi" | Chưa làm (xem mục A) |
+| A. Tìm lịch ở "Lịch của tôi" | **Xong 11/12/2026**, đã kiểm trên giao diện, commit riêng "Ex10 viec A" (`evidence/ex10-A1…A6`) |
 | B. Đếm lịch theo phòng ở "Phòng họp" | Chưa làm |
 | C. Đổi tiêu đề màn Đặt phòng | Chưa làm |
 
@@ -25,6 +25,8 @@ Làm lại ba việc Nam bỏ dở trên `starter-booking-app`, mỗi việc ki�
 - **Không phân biệt chữ hoa, chữ thường** ("HỌP" tìm ra "Họp nhóm tuần"). Giữ nguyên dấu tiếng Việt.
 - Không có lịch nào khớp → hiện đúng câu **"Không tìm thấy lịch phù hợp"** (chị Linh).
 - Ô trống → hiện tất cả lịch như cũ. Người chưa có lịch nào vẫn thấy màn trống cũ, không thấy câu trên.
+
+**Đã làm**: ô `type="search"` trên danh sách, lọc `title` bằng `normalize('NFC').toLowerCase()`, bỏ khoảng trắng đầu/cuối; ô chỉ hiện khi người dùng có ít nhất một lịch.
 
 **Phạm vi**: chỉ `src/MyBookings.jsx` (và `src/styles.css` nếu cần). Không sửa server.
 
@@ -61,5 +63,5 @@ Làm lại ba việc Nam bỏ dở trên `starter-booking-app`, mỗi việc ki�
 
 ## Bước tiếp
 
-Mở hội thoại mới cho từng việc theo lời giao trong `../phan-tich.md` mục 3, theo thứ tự A → C → B.
+Việc A đã xong. Mở hội thoại mới cho **C** rồi **B** theo lời giao trong `../phan-tich.md` mục 3.
 Xong mỗi việc: kiểm theo "Cách kiểm", commit riêng, cập nhật bảng "Trạng thái" ở trên.
